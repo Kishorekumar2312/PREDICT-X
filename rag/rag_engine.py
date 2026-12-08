@@ -272,11 +272,13 @@ class ManualRAGEngine:
 
         if GEMINI_API_KEY:
             try:
-                import google.generativeai as genai
+                from google import genai
 
-                genai.configure(api_key=GEMINI_API_KEY)
-                model = genai.GenerativeModel("gemini-1.5-flash")
-                resp = model.generate_content(f"{system_prompt}\n\n{user_prompt}")
+                client = genai.Client(api_key=GEMINI_API_KEY)
+                resp = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=f"{system_prompt}\n\n{user_prompt}",
+                )
                 if resp and resp.text:
                     return resp.text.strip()
             except Exception as exc:
