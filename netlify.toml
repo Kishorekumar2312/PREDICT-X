@@ -1,5 +1,10 @@
 [build]
-  publish = "frontend/web"
+  # Build from the static frontend so Netlify doesn't detect the root
+  # requirements.txt and try to install the Python backend/ML stack,
+  # which the static site doesn't need.
+  base = "frontend/web"
+  # Relative to the base directory.
+  publish = "."
   command = "echo 'PredictX static enterprise frontend ready for Netlify'"
 
 [[redirects]]
