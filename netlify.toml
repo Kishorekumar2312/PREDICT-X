@@ -1,5 +1,9 @@
+# The Netlify site is the static frontend in frontend/web. Building from that
+# directory keeps Netlify from installing the root requirements.txt (the Python
+# ML backend), which the static site does not need.
 [build]
-  publish = "frontend/web"
+  base = "frontend/web"
+  publish = "."
   command = "echo 'PredictX static enterprise frontend ready for Netlify'"
 
 [[redirects]]
