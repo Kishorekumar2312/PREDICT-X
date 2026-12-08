@@ -1,0 +1,8 @@
+[build]
+  publish = "frontend/web"
+  command = "echo 'PredictX static enterprise frontend ready for Netlify'"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

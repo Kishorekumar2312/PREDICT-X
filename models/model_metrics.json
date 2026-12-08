@@ -1,0 +1,131 @@
+{
+  "best_classifier": "Random Forest",
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.998,
+      "precision": 0.9946,
+      "recall": 0.9946,
+      "f1_score": 0.9946,
+      "roc_auc": 0.9998,
+      "confusion_matrix": [
+        [
+          813,
+          1
+        ],
+        [
+          1,
+          185
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.994,
+      "precision": 0.9787,
+      "recall": 0.9892,
+      "f1_score": 0.984,
+      "roc_auc": 0.9999,
+      "confusion_matrix": [
+        [
+          810,
+          4
+        ],
+        [
+          2,
+          184
+        ]
+      ]
+    },
+    "LightGBM": {
+      "accuracy": 0.994,
+      "precision": 0.9787,
+      "recall": 0.9892,
+      "f1_score": 0.984,
+      "roc_auc": 0.9999,
+      "confusion_matrix": [
+        [
+          810,
+          4
+        ],
+        [
+          2,
+          184
+        ]
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy": 0.997,
+      "precision": 0.9946,
+      "recall": 0.9892,
+      "f1_score": 0.9919,
+      "roc_auc": 0.9988,
+      "confusion_matrix": [
+        [
+          813,
+          1
+        ],
+        [
+          2,
+          184
+        ]
+      ]
+    }
+  },
+  "cleaning_report": {
+    "initial_rows": 5015,
+    "final_rows": 5000,
+    "duplicates_removed": 15,
+    "missing_values_imputed": 90,
+    "outliers_capped": {
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0,
+      "Vibration [mm/s]": 37,
+      "Pressure [bar]": 1
+    }
+  },
+  "kbest_top_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Vibration [mm/s]",
+    "Pressure [bar]",
+    "Temp_Diff_K",
+    "Wear_Torque_Strain",
+    "Vibration_Temp_Index",
+    "Pressure_Deviation"
+  ],
+  "feature_importances": {
+    "Air temperature [K]": 0.0051,
+    "Process temperature [K]": 0.038,
+    "Rotational speed [rpm]": 0.0032,
+    "Torque [Nm]": 0.0067,
+    "Tool wear [min]": 0.0168,
+    "Vibration [mm/s]": 0.264,
+    "Pressure [bar]": 0.1456,
+    "Temp_Diff_K": 0.1049,
+    "Mechanical_Power_W": 0.0201,
+    "Wear_Torque_Strain": 0.0135,
+    "Vibration_Temp_Index": 0.3101,
+    "Pressure_Deviation": 0.0715,
+    "Type_Encoded": 0.0004
+  },
+  "eda_charts": [
+    "correlation_heatmap.png",
+    "sensor_trends.png",
+    "failure_distribution.png",
+    "feature_importance.png",
+    "pair_plots.png",
+    "histograms.png",
+    "boxplots.png"
+  ],
+  "lstm_metrics": {
+    "rmse": 10.2761,
+    "mae": 7.8614,
+    "r2_score": 0.8453,
+    "epochs": 10,
+    "sequence_length": 15
+  }
+}

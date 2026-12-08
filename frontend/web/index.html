@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PredictX | Enterprise Asset Reliability & Predictive Maintenance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">PredictX</div>
+          <div class="brand-sub">Industrial AI Suite</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Operations</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Fleet Overview</span>
+        </button>
+        <button class="nav-item" data-view="diagnostics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Diagnostics Lab</span>
+        </button>
+        <button class="nav-item" data-view="maintenance">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Maintenance Plan</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Intelligence</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="assistant">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Manual AI Assistant</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Model Analytics</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+          <span>Reports &amp; Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="conn-card">
+          <div class="conn-row">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span id="apiStatusText">Connecting API...</span>
+          </div>
+          <div class="conn-meta" id="apiModelMeta">Classifier + Keras LSTM</div>
+        </div>
+        <button class="btn-ghost full-width" id="themeToggleBtn">Switch to Dark Mode</button>
+        <button class="btn-ghost full-width" id="openApiSettingsBtn">Backend URL Settings</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+          <div>
+            <div class="topbar-eyebrow">PredictX Industrial Intelligence · Plant-01</div>
+            <h1 id="pageTitle">Fleet Overview</h1>
+            <p id="pageSubtitle">Real-time asset health monitoring, failure prediction, and Remaining Useful Life telemetry</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="globalSearch" placeholder="Search machine ID, name, or line..." />
+          </div>
+          <button class="btn-secondary" id="quickRefreshBtn">Refresh</button>
+          <button class="btn-primary" id="quickPdfBtn">Export PDF Report</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: FLEET OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid" id="overviewKpis"></div>
+
+        <!-- Tier Filters -->
+        <div class="filter-bar">
+          <div class="pill-tabs" id="tierFilterPills">
+            <button class="pill active" data-tier="ALL">All Assets</button>
+            <button class="pill" data-tier="Excellent">Excellent (90–100)</button>
+            <button class="pill" data-tier="Good">Good (75–89)</button>
+            <button class="pill" data-tier="Warning">Warning (50–74)</button>
+            <button class="pill" data-tier="Critical">Critical (0–49)</button>
+          </div>
+          <div class="plant-summary" id="plantSummaryText">Plant-01 · 6 Production Lines</div>
+        </div>
+
+        <div class="split-grid">
+          <!-- Fleet Table Card -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Equipment Health Registry</h2>
+                <span class="panel-sub">Click any row to inspect live sensor telemetry</span>
+              </div>
+              <span class="badge badge-neutral" id="registryCountBadge">0 Units</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Machine</th>
+                    <th>Line</th>
+                    <th>Status</th>
+                    <th>Health</th>
+                    <th>Fail Risk</th>
+                    <th>RUL</th>
+                    <th>Vibration</th>
+                  </tr>
+                </thead>
+                <tbody id="fleetTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Spotlight Machine Card -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Asset Spotlight</h2>
+                <span class="panel-sub" id="spotlightSubtitle">Select a machine</span>
+              </div>
+              <button class="btn-secondary btn-sm" id="simulateSelectedBtn">Simulate in Lab</button>
+            </div>
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 220 125" class="gauge-svg">
+                <path d="M 22 110 A 88 88 0 0 1 198 110" class="gauge-track" />
+                <path d="M 22 110 A 88 88 0 0 1 198 110" class="gauge-arc" id="spotlightGaugeArc" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-score" id="spotlightScore">--</div>
+                <div class="gauge-tier" id="spotlightTier">--</div>
+              </div>
+            </div>
+            <div class="sensor-mini-grid" id="spotlightSensors"></div>
+          </div>
+        </div>
+
+        <!-- Telemetry Charts -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="telemetryChartTitle">24-Hour Sensor Telemetry</h2>
+              <span class="panel-sub">Multivariate vibration, thermal, and pressure trends</span>
+            </div>
+            <div class="pill-tabs" id="chartSeriesTabs">
+              <button class="pill active" data-series="vib_press">Vibration &amp; Pressure</button>
+              <button class="pill" data-series="thermal">Thermal Profile (K)</button>
+              <button class="pill" data-series="rpm_torque">Speed &amp; Torque</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="telemetryChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DIAGNOSTICS LAB -->
+      <section class="view" id="view-diagnostics">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Fault Scenario Presets &amp; Live Inference</h2>
+              <span class="panel-sub">Test fault conditions against the trained Classifier, Keras LSTM, and Maintenance Engine</span>
+            </div>
+          </div>
+          <div class="pill-tabs preset-row" id="presetButtons">
+            <button class="pill" data-preset="healthy">Nominal Healthy (M108)</button>
+            <button class="pill" data-preset="vibration">High Vibration (M102)</button>
+            <button class="pill" data-preset="thermal">Thermal Overload (M101)</button>
+            <button class="pill" data-preset="pressure">Pressure Drop (M103)</button>
+            <button class="pill active" data-preset="critical">Critical Multi-Fault (M104)</button>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-item">
+              <label>Machine ID</label>
+              <input type="text" id="simMachineId" value="M104" class="text-input" />
+            </div>
+            <div class="control-item">
+              <label>Load Class</label>
+              <select id="simType" class="text-input">
+                <option value="L">L — Light Duty</option>
+                <option value="M">M — Medium Duty</option>
+                <option value="H" selected>H — Heavy Duty</option>
+              </select>
+            </div>
+            <div class="control-item">
+              <label>Air Temp (K) <strong id="valAirTemp">301.8</strong></label>
+              <input type="range" id="simAirTemp" min="292" max="310" step="0.1" value="301.8" />
+            </div>
+            <div class="control-item">
+              <label>Process Temp (K) <strong id="valProcTemp">315.4</strong></label>
+              <input type="range" id="simProcTemp" min="302" max="322" step="0.1" value="315.4" />
+            </div>
+            <div class="control-item">
+              <label>Rotational Speed (rpm) <strong id="valRpm">1140</strong></label>
+              <input type="range" id="simRpm" min="700" max="2600" step="10" value="1140" />
+            </div>
+            <div class="control-item">
+              <label>Torque (Nm) <strong id="valTorque">64.0</strong></label>
+              <input type="range" id="simTorque" min="10" max="85" step="0.5" value="64.0" />
+            </div>
+            <div class="control-item">
+              <label>Tool Wear (min) <strong id="valWear">218</strong></label>
+              <input type="range" id="simWear" min="0" max="250" step="1" value="218" />
+            </div>
+            <div class="control-item">
+              <label>Vibration (mm/s) <strong id="valVib">6.7</strong></label>
+              <input type="range" id="simVib" min="0.5" max="12" step="0.1" value="6.7" />
+            </div>
+            <div class="control-item">
+              <label>Pressure (bar) <strong id="valPress">3.5</strong></label>
+              <input type="range" id="simPress" min="1.5" max="9" step="0.1" value="3.5" />
+            </div>
+          </div>
+
+          <div class="sim-submit-row">
+            <button class="btn-primary" id="runDiagnosticsBtn">Run AI Diagnostics</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-4" id="diagResultKpis"></div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-head"><h2>Simulated Health Score</h2></div>
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 220 125" class="gauge-svg">
+                <path d="M 22 110 A 88 88 0 0 1 198 110" class="gauge-track" />
+                <path d="M 22 110 A 88 88 0 0 1 198 110" class="gauge-arc" id="diagGaugeArc" />
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-score" id="diagGaugeScore">--</div>
+                <div class="gauge-tier" id="diagGaugeTier">Run diagnostics</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Prioritized Maintenance Actions</h2>
+              <span class="badge badge-neutral" id="diagActionCount">0 Actions</span>
+            </div>
+            <div class="action-list" id="diagRecommendationsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MAINTENANCE SCHEDULE -->
+      <section class="view" id="view-maintenance">
+        <div class="kpi-grid kpi-4" id="maintKpis"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Work Order Priority Queue</h2>
+              <span class="panel-sub">Automatically generated schedules based on sensor anomalies and RUL</span>
+            </div>
+            <div class="pill-tabs" id="maintPriorityFilter">
+              <button class="pill active" data-priority="ALL">All</button>
+              <button class="pill" data-priority="Critical">Critical</button>
+              <button class="pill" data-priority="High">High</button>
+              <button class="pill" data-priority="Medium">Medium</button>
+              <button class="pill" data-priority="Low">Low</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Machine</th>
+                  <th>Priority</th>
+                  <th>Detected Trigger</th>
+                  <th>Recommended Action</th>
+                  <th>Due Date</th>
+                  <th>Downtime</th>
+                </tr>
+              </thead>
+              <tbody id="maintTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: RAG MANUAL ASSISTANT -->
+      <section class="view" id="view-assistant">
+        <div class="split-grid rag-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>OEM Maintenance Manuals</h2>
+                <span class="panel-sub">Upload PDF, DOCX, or TXT manuals</span>
+              </div>
+            </div>
+            <div class="upload-zone">
+              <input type="file" id="manualFileInput" accept=".pdf,.docx,.txt" />
+              <button class="btn-secondary full-width" id="uploadManualBtn">Upload &amp; Index Manual</button>
+              <div class="upload-msg" id="manualUploadMsg"></div>
+            </div>
+            <h3 class="sub-heading">Indexed Knowledge Base</h3>
+            <ul class="manual-list" id="indexedManualsList"></ul>
+
+            <h3 class="sub-heading">Sample Verification Queries</h3>
+            <div class="sample-q-list">
+              <button class="sample-q-btn" data-q="What causes high vibration?">What causes high vibration?</button>
+              <button class="sample-q-btn" data-q="What maintenance should be performed for low pressure?">What maintenance should be performed for low pressure?</button>
+              <button class="sample-q-btn" data-q="What is the replacement interval for spindle bearings?">What is the replacement interval for spindle bearings?</button>
+              <button class="sample-q-btn" data-q="What is the current Bitcoin market capitalization?">Out-of-scope test: Bitcoin market cap?</button>
+            </div>
+          </div>
+
+          <div class="panel chat-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Grounded Technical Assistant</h2>
+                <span class="panel-sub">Answers strictly from uploaded manuals — zero hallucination policy</span>
+              </div>
+            </div>
+            <div class="chat-thread" id="chatThread">
+              <div class="chat-empty">Ask a question about vibration, lubrication, pressure drops, or replacement intervals.</div>
+            </div>
+            <form class="chat-input-bar" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Ask a question grounded in your uploaded manuals..." required />
+              <button type="submit" class="btn-primary">Ask AI</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MODEL ANALYTICS & EDA -->
+      <section class="view" id="view-analytics">
+        <div class="kpi-grid kpi-4" id="analyticsKpis"></div>
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Classifier Benchmark</h2>
+              <button class="btn-secondary btn-sm" id="retrainModelsBtn">Retrain All Models</button>
+            </div>
+            <div class="chart-box">
+              <canvas id="modelBenchmarkChart"></canvas>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Evaluation Metrics Table</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                    <th>ROC AUC</th>
+                  </tr>
+                </thead>
+                <tbody id="modelMetricsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Exploratory Data Analysis (EDA) Gallery</h2>
+              <span class="panel-sub">Automated dataset visualizations from the ML pipeline</span>
+            </div>
+          </div>
+          <div class="eda-grid" id="edaGallery"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: REPORTS & DATA UPLOAD -->
+      <section class="view" id="view-reports">
+        <div class="split-grid two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Export Executive Reports</h2>
+                <span class="panel-sub">Download fleet health summaries &amp; maintenance plans</span>
+              </div>
+            </div>
+            <div class="form-stack">
+              <label>Export Format</label>
+              <select id="reportFormatSelect" class="text-input">
+                <option value="pdf">PDF Executive Report (.pdf)</option>
+                <option value="excel">Styled Excel Workbook (.xlsx)</option>
+                <option value="csv">Raw Telemetry CSV (.csv)</option>
+              </select>
+              <label>Asset Scope</label>
+              <select id="reportScopeSelect" class="text-input">
+                <option value="">All Fleet Assets</option>
+              </select>
+              <button class="btn-primary" id="generateReportBtn">Generate &amp; Download Report</button>
+              <div class="upload-msg" id="reportStatusMsg"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Upload Telemetry CSV Dataset</h2>
+                <span class="panel-sub">Ingest AI4I-compatible CSV logs and retrain classifiers</span>
+              </div>
+            </div>
+            <div class="form-stack">
+              <input type="file" id="datasetFileInput" accept=".csv" />
+              <button class="btn-primary" id="uploadDatasetBtn">Upload Dataset &amp; Retrain</button>
+              <div class="upload-msg" id="datasetUploadMsg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Backend API Settings Modal (For Netlify / Remote Backend URL) -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2>Backend API Connection</h2>
+        <button class="btn-ghost" id="closeApiModalBtn">✕</button>
+      </div>
+      <p class="panel-sub" style="margin-bottom: 12px;">
+        When served by FastAPI locally, leave blank (uses same origin). When deployed on Netlify, enter your Render or Railway FastAPI URL (e.g. <code>https://predictx-api.onrender.com</code>).
+      </p>
+      <input type="url" id="backendUrlInput" class="text-input" placeholder="https://your-predictx-backend.onrender.com" />
+      <div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end;">
+        <button class="btn-secondary" id="resetBackendUrlBtn">Use Local / Demo</button>
+        <button class="btn-primary" id="saveBackendUrlBtn">Save &amp; Reconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-01T06:42:48.120727+00:00",
+  "scenarios": [
+    {
+      "scenario": "High Temperature",
+      "machine_id": "M101",
+      "failure_prediction": "Yes",
+      "failure_probability": 0.55,
+      "rul_days": 42.2,
+      "health_score": 58.6,
+      "health_category": "Warning",
+      "top_priority": "Critical",
+      "top_action": "Check lubrication oil level/viscosity and inspect heat exchanger cooling flow.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "High Vibration",
+      "machine_id": "M102",
+      "failure_prediction": "Yes",
+      "failure_probability": 0.94,
+      "rul_days": 42.0,
+      "health_score": 41.3,
+      "health_category": "Critical",
+      "top_priority": "Critical",
+      "top_action": "Inspect bearings, check shaft alignment, and perform rotor balancing.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Missing Sensor Values",
+      "machine_id": "M103",
+      "failure_prediction": "No",
+      "failure_probability": 0.0,
+      "rul_days": 74.4,
+      "health_score": 100.0,
+      "health_category": "Excellent",
+      "top_priority": "Low",
+      "top_action": "Continue routine condition monitoring and scheduled preventive inspection.",
+      "imputed_fields": [
+        "air_temperature",
+        "torque",
+        "vibration",
+        "pressure"
+      ]
+    },
+    {
+      "scenario": "Sensor Drift",
+      "machine_id": "M104",
+      "failure_prediction": "Yes",
+      "failure_probability": 0.995,
+      "rul_days": 14.6,
+      "health_score": 27.7,
+      "health_category": "Critical",
+      "top_priority": "High",
+      "top_action": "Inspect bearings and verify mounting bolt torque.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Critical Failure",
+      "machine_id": "M104",
+      "failure_prediction": "Yes",
+      "failure_probability": 1.0,
+      "rul_days": 3.2,
+      "health_score": 0.0,
+      "health_category": "Critical",
+      "top_priority": "Critical",
+      "top_action": "Inspect bearings, check shaft alignment, and perform rotor balancing.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Healthy Machine",
+      "machine_id": "M108",
+      "failure_prediction": "No",
+      "failure_probability": 0.0,
+      "rul_days": 92.3,
+      "health_score": 100.0,
+      "health_category": "Excellent",
+      "top_priority": "Low",
+      "top_action": "Continue routine condition monitoring and scheduled preventive inspection.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "False Alarm",
+      "machine_id": "M105",
+      "failure_prediction": "No",
+      "failure_probability": 0.0,
+      "rul_days": 83.7,
+      "health_score": 100.0,
+      "health_category": "Excellent",
+      "top_priority": "Low",
+      "top_action": "Continue routine condition monitoring and scheduled preventive inspection.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Multiple Sensor Faults",
+      "machine_id": "M109",
+      "failure_prediction": "Yes",
+      "failure_probability": 1.0,
+      "rul_days": 4.3,
+      "health_score": 0.0,
+      "health_category": "Critical",
+      "top_priority": "Critical",
+      "top_action": "Inspect bearings, check shaft alignment, and perform rotor balancing.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Low RPM",
+      "machine_id": "M106",
+      "failure_prediction": "No",
+      "failure_probability": 0.0,
+      "rul_days": 59.1,
+      "health_score": 95.2,
+      "health_category": "Excellent",
+      "top_priority": "Critical",
+      "top_action": "Inspect motor windings, VFD inverter output, and drive belt tension.",
+      "imputed_fields": []
+    },
+    {
+      "scenario": "Pressure Drop",
+      "machine_id": "M103",
+      "failure_prediction": "No",
+      "failure_probability": 0.34,
+      "rul_days": 60.0,
+      "health_score": 78.9,
+      "health_category": "Good",
+      "top_priority": "Critical",
+      "top_action": "Inspect hydraulic system for line leaks, seal wear, and relief valve failure.",
+      "imputed_fields": []
+    }
+  ],
+  "rag_tests": {
+    "grounded_query_found": true,
+    "out_of_scope_response": "I couldn't find this information in the uploaded manuals."
+  }
+}

@@ -1,0 +1,32 @@
+PREDICTX INDUSTRIAL EQUIPMENT MANUAL
+Document ID: MAN-CNC-2025
+Equipment: CNC Milling Spindle Series M101–M104 & Precision Lathe Drives
+
+1. VIBRATION DIAGNOSTICS & CAUSES
+High vibration (above 4.5 mm/s RMS) is primarily caused by worn spindle bearings, rotor imbalance, loose mounting bolts, or shaft misalignment.
+When vibration exceeds 5.5 mm/s RMS, immediate shutdown and bearing inspection are mandatory to prevent catastrophic spindle seizure.
+Recommended maintenance for high vibration:
+- Perform laser shaft alignment verification.
+- Inspect angular-contact spindle bearings for pitting, spalling, or brinelling.
+- Verify foundation anchor bolts are torqued to 85 Nm.
+- Rebalance tool holder assembly to ISO 1940 G2.5 grade.
+
+2. THERMAL & LUBRICATION SYSTEM
+Normal process operating temperature is 306 K to 312 K.
+High temperature above 314 K indicates degraded lubrication oil, clogged oil mist nozzles, or restricted coolant chiller flow.
+Recommended maintenance for high temperature:
+- Check ISO VG 32 spindle lubrication oil level and inspect for metallic contamination.
+- Flush heat exchanger cooling channels and verify chiller flow rate >= 18 L/min.
+- Replace inline lubrication filter cartridge every 1,500 operating hours.
+
+3. REPLACEMENT INTERVALS & PREVENTIVE SCHEDULE
+- Angular-contact spindle bearings replacement interval: every 8,000 operating hours or 12 months, whichever occurs first.
+- Cutting tool inserts replacement interval: every 200 tool wear minutes or when flank wear exceeds 0.3 mm.
+- Drive V-belts replacement interval: every 4,000 operating hours.
+- Lubrication oil change interval: every 2,000 operating hours or 6 months.
+
+4. MOTOR & RPM TROUBLESHOOTING
+Low RPM below 1,200 rpm under load suggests VFD inverter current limiting, worn motor brushes, slipping drive belts, or excessive mechanical drag.
+Recommended maintenance for low RPM:
+- Inspect drive motor phase current balance and VFD fault logs.
+- Check drive belt tension and inspect pulley grooves for wear.

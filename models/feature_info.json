@@ -1,0 +1,54 @@
+{
+  "selected_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Vibration [mm/s]",
+    "Pressure [bar]",
+    "Temp_Diff_K",
+    "Mechanical_Power_W",
+    "Wear_Torque_Strain",
+    "Vibration_Temp_Index",
+    "Pressure_Deviation",
+    "Type_Encoded"
+  ],
+  "kbest_top_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Vibration [mm/s]",
+    "Pressure [bar]",
+    "Temp_Diff_K",
+    "Wear_Torque_Strain",
+    "Vibration_Temp_Index",
+    "Pressure_Deviation"
+  ],
+  "feature_medians": {
+    "Air temperature [K]": 300.0,
+    "Process temperature [K]": 310.33,
+    "Rotational speed [rpm]": 1519.5,
+    "Torque [Nm]": 40.17,
+    "Tool wear [min]": 121.3,
+    "Vibration [mm/s]": 2.95,
+    "Pressure [bar]": 5.91
+  },
+  "best_model_name": "Random Forest",
+  "feature_importances": {
+    "Air temperature [K]": 0.0051,
+    "Process temperature [K]": 0.038,
+    "Rotational speed [rpm]": 0.0032,
+    "Torque [Nm]": 0.0067,
+    "Tool wear [min]": 0.0168,
+    "Vibration [mm/s]": 0.264,
+    "Pressure [bar]": 0.1456,
+    "Temp_Diff_K": 0.1049,
+    "Mechanical_Power_W": 0.0201,
+    "Wear_Torque_Strain": 0.0135,
+    "Vibration_Temp_Index": 0.3101,
+    "Pressure_Deviation": 0.0715,
+    "Type_Encoded": 0.0004
+  }
+}

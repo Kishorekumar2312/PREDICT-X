@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+*.db
+data/vectorstore/
+reports/*.pdf
+reports/*.csv
+reports/*.xlsx
+.pytest_cache/
+.DS_Store
